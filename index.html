@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gráficos de Control - Sistema de Monitoreo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sistema de Gráficos de Control</h1>
+            <p>Monitoreo Estadístico de Procesos - Tecnicatura Superior en Desarrollo de Software</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="caseSelector">Seleccionar Caso:</label>
+                <select id="caseSelector">
+                    <option value="">-- Seleccione un caso --</option>
+                    <option value="1">Caso 1: Fuera de control</option>
+                    <option value="2">Caso 2: Proceso normal</option>
+                    <option value="3">Caso 3: 2 de 3 puntos fuera de 2σ</option>
+                    <option value="4">Caso 4: 4 de 5 puntos fuera de 1σ</option>
+                    <option value="5">Caso 5: 8 puntos del mismo lado</option>
+                </select>
+                <button class="load-btn" onclick="loadControlChart()">Cargar Gráfico</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                Cargando datos del gráfico de control...
+            </div>
+
+            <div id="chartSection" style="display: none;">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-value" id="mediaValue">--</div>
+                        <div class="stat-label">Media (μ)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="lscValue">--</div>
+                        <div class="stat-label">LSC</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="licValue">--</div>
+                        <div class="stat-label">LIC</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="pointsCount">--</div>
+                        <div class="stat-label">Puntos</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title" id="chartTitle">Gráfico de Control</div>
+                    <canvas id="chartCanvas"></canvas>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #e74c3c;"></div>
+                            <span>LSC / LIC</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f39c12;"></div>
+                            <span>±2σ</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f1c40f;"></div>
+                            <span>±1σ</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2c3e50;"></div>
+                            <span>Media</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3498db;"></div>
+                            <span>Datos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alerts" id="alertsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
